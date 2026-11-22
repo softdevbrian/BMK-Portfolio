@@ -77,58 +77,112 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "tikitipro",
-    title: "TikitiPro — High-Concurrency Transit & Cryptographic Event Ticketing Engine",
-    tagline: "Multi-operator SACCO transit & event ticketing engine eliminating flash-sale double-bookings with Redis/PostgreSQL locking, M-Pesa escrow, and <50ms offline Ed25519 QR verification.",
+    slug: "rapidfundi",
+    title: "RapidFundi — 24/7 Managed Plumbing Dispatch, Escrow & KYC Platform",
+    tagline: "15-state atomic dispatch marketplace with 50% labor escrow, 0%-commission pass-through parts, 4-layer Email Gate, and KYC-vaulted field operations across Web, Android & iOS.",
     ownership: "Solo",
     role: "Lead Full-Stack Engineer & System Architect",
     period: "2026 – Present",
-    status: "Live in Production",
+    status: "Live in Production (56 Tests Passing)",
     featured: true,
     accent: "violet",
-    categories: ["Web", "Mobile", "Payments"],
-    summary: "A full-stack, multi-operator transit SACCO and reserved-seat event ticketing platform built for high-concurrency African mobility and live venues—100% solo-architected across Django 5.1 (Daphne ASGI), Next.js 15, Redis 7, PostgreSQL 16, and Flutter 3.",
-    problem: "Flash sales on shuttles and live events frequently suffer from race-condition double-bookings when multiple passengers purchase the last seats simultaneously, while rural transit corridors lack reliable 4G connectivity for boarding ticket verification.",
+    categories: ["Mobile", "Web", "Payments"],
+    summary: "A managed 24/7 plumbing dispatch, triage, and escrow marketplace built for Nairobi across Django 5.1 (Daphne ASGI + Celery), Next.js 15, Flutter 3.38+, PostgreSQL 16, Redis 7, and Cloudflare R2.",
+    problem: "Informal plumbing dispatch suffers from unvetted technicians, opaque quote inflation, zero deposit protection, mid-job material markup disputes, and unverified completion claims without photographic proof.",
     highlights: [
-      "Prevented flash-sale double-bookings by combining Redis SET NX EX 180 atomic seat holds with PostgreSQL SELECT FOR UPDATE row locks and partial unique constraints (0 double-bookings across 50 concurrent competing threads).",
-      "Built an interactive 50-Buyer Concurrency Arena and real-time SVG cabin maps (14-seater RHD matatus, 33-seater coaches, 24-seat VIP grids) powered by Django Channels WebSockets.",
-      "Engineered <50ms pure-Dart offline ticket verification in Flutter using asymmetric Ed25519 signatures (cached 32-byte public key) and a local append-only scan ledger blocking screenshot replay attacks.",
-      "Solved M-Pesa Daraja 3.0 late-callback races via LATE_ESCROW_CREDIT quarantine so expired holds bought by another passenger are never overwritten and resolve cleanly via Next-Shuttle Vouchers or B2C reversals.",
-      "Delivered a multi-SACCO marketplace with a 5-tab Platform Superadmin Console, Operator Dispatch Console, Brevo SMTP 6-digit OTP recovery, and passwordless passenger ticket lookup."
+      "Engineered a 15-state atomic job lifecycle machine (select_for_update + optimistic locking + immutable JobStatusHistory) guaranteeing zero illegal state jumps or double-assignments.",
+      "Built a 50% labor deposit escrow model with immutable JobFinancialSnapshot commission splits and 0%-commission pass-through parts tracking (JobMaterialExpense + Receipt Photo).",
+      "Architected a 4-layer Email Gate (EmailGateService) and single-use 30-second Redis GETDEL WebSocket tickets powering live admin triage chats and versioned quote cards (v1..vN) without exposing JWTs in URLs.",
+      "Delivered a read-only Plumber KYC Vault (NITA license + Certificate of Good Conduct) with Celery Beat daily expiry audits, Cloudflare R2 S3v4 presigned uploads, and an Admin APK Release Manager.",
+      "Maintained 56 passing automated regression tests (32 Django + 12 Vitest + 12 Flutter) plus ReportLab PDF receipts and OpenPyXL streaming .xlsx exports (MAX_EXPORT_ROWS = 5000)."
     ],
     challenges: [
       {
-        title: "Zero Double-Bookings Under Flash-Sale Concurrency",
-        problem: "When 50+ buyers request the last 2 seats on a Nairobi-Nakuru shuttle at the exact same millisecond, naive check-then-insert queries allow multiple buyers to pay for the same seat.",
-        solution: "Layered a 180-second Redis SET NX distributed lock ahead of PostgreSQL SELECT FOR UPDATE transactional row locking and a partial unique index (uniq_active_or_confirmed_seat_per_trip), returning HTTP 409 Conflict to losing threads."
+        title: "Atomic 15-State Dispatch & Escrow Integrity",
+        problem: "Concurrent admin dispatches, client cancellations, or plumber status updates risk double-assigning technicians or mutating commission rates after a job is booked.",
+        solution: "Enforced all transitions through JobWorkflowService with PostgreSQL select_for_update() row locks, optimistic version checks, and an immutable JobFinancialSnapshot captured at booking."
       },
       {
-        title: "Offline Conductor Verification Without Forgery Risk",
-        problem: "Highway transit conductors lose 4G coverage mid-route, yet storing symmetric HMAC secrets on a mobile app allows ticket forgery if a device is stolen.",
-        solution: "Signed ticket payloads on the backend with a private Ed25519 key (v1|ticket|trip|seat|phone4|unix|key_id.sig) and embedded only the 32-byte public key in the Flutter app for <50ms offline verification and idempotent outbox sync."
+        title: "Hardened WebSocket Auth & Verified Field QA",
+        problem: "Passing long-lived JWTs in WebSocket query strings leaks credentials in proxy logs, while unverified field completions lead to client payment disputes.",
+        solution: "Issued single-use 30s Redis GETDEL WebSocket tickets via REST before ASGI upgrade, paired with mandatory 3+ Before/After photos and Admin QA sign-off gates before final 50% balance release."
       }
     ],
     metrics: [
-      { label: "Double-Bookings (50 Threads)", value: "0", suffix: " Races" },
-      { label: "Offline QR Verification", value: "50", prefix: "<", suffix: " ms" },
-      { label: "Seat Hold Window", value: "180", suffix: " sec" },
-      { label: "Platform Architecture", value: "3", suffix: "-Stack" }
+      { label: "Job Lifecycle States", value: "15", suffix: " States" },
+      { label: "Automated Tests", value: "56", suffix: " Passed" },
+      { label: "Parts Markup Fee", value: "0", suffix: "%" },
+      { label: "Labor Deposit Escrow", value: "50", suffix: "%" }
     ],
     stack: [
-      { group: "Backend & Real-Time", items: ["Django 5.1", "DRF", "Daphne ASGI", "Django Channels", "Ed25519 Cryptography"] },
-      { group: "Data & Locking", items: ["PostgreSQL 16", "Redis 7 (SET NX)", "SELECT FOR UPDATE"] },
-      { group: "Frontend Web", items: ["Next.js 15 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4"] },
-      { group: "Mobile & Infra", items: ["Flutter 3", "Brevo SMTP", "Nginx Reverse Proxy", "Oracle Cloud ARM64"] }
+      { group: "Backend & Async", items: ["Django 5.1", "DRF", "Daphne ASGI", "Django Channels", "Celery + Beat"] },
+      { group: "Data & Storage", items: ["PostgreSQL 16", "Redis 7 (GETDEL)", "Cloudflare R2 (S3v4)", "ReportLab & OpenPyXL"] },
+      { group: "Web & Admin", items: ["Next.js 15", "React 19", "TypeScript", "Tailwind CSS v4"] },
+      { group: "Mobile & Infra", items: ["Flutter 3.38+", "Dart", "Riverpod", "Oracle Cloud ARM64"] }
     ],
     links: [
-      { label: "Live Production Site", href: "https://tikitipro.duckdns.org", kind: "live" },
-      { label: "API Docs (Swagger)", href: "https://tikitipro.duckdns.org/api/docs/", kind: "demo" }
+      { label: "Live Production Site", href: "https://rapidfundi.duckdns.org", kind: "live" }
     ],
-    cover: "/images/projects/tikitipro/cover.png",
+    cover: "/images/projects/rapidfundi/cover.jpg",
     shots: [
-      { src: "/images/projects/tikitipro/shot-01.png", caption: "Interactive SVG Cabin Map & M-Pesa Checkout Stub", aspect: "wide" },
-      { src: "/images/projects/tikitipro/shot-02.png", caption: "50-Buyer Concurrency Arena (0 Double-Bookings, 48 Conflicts Blocked)", aspect: "wide" },
-      { src: "/images/projects/tikitipro/shot-03.png", caption: "M-Pesa Late Callback Escrow & USSD *384*77# Simulator", aspect: "wide" }
+      { src: "/images/projects/rapidfundi/shot-01.jpg", caption: "Client App — Verified 24/7 Dispatch & Active Job Tracker", aspect: "phone" },
+      { src: "/images/projects/rapidfundi/shot-02.jpg", caption: "Plumber App — Locked ON_JOB Dispatch & Field Worksheet", aspect: "phone" },
+      { src: "/images/projects/rapidfundi/shot-03.png", caption: "Admin Control Tower — Active Jobs, KYC Vault & Live Triage", aspect: "wide" }
+    ]
+  },
+  {
+    slug: "tuko-pamoja",
+    title: "Tuko Pamoja — Multi-Tenant Double-Entry Fund Accounting & Membership Platform",
+    tagline: "Audit-grade multi-tenant community finance platform with ring-fenced funds, maker-checker workflows, and 247 automated tests.",
+    ownership: "Partnered",
+    role: "Co-Architect & Full-Stack Engineer",
+    period: "2026 – Present",
+    status: "Live in Production (247 Tests Passing)",
+    featured: true,
+    accent: "sky",
+    categories: ["Web", "Payments"],
+    summary: "An enterprise-grade, multi-tenant community financial management and double-entry fund accounting Progressive Web App (PWA) engineered for chamas, welfare associations, and cooperative groups.",
+    problem: "Savings groups and welfare associations often commingle funds in informal spreadsheets with zero separation of duties, lost audit trails, and insecure handling of sensitive member claim records.",
+    highlights: [
+      "Built an audit-compliant double-entry ledger ring-fencing designated funds (Welfare, Emergency, Sinking) with automatic member obligation allocation and available credit tracking.",
+      "Enforced Maker-Checker separation of duties at the API layer so officers recording receipts or drafting expense payouts cannot independently verify or finalize their own entries.",
+      "Engineered a two-phase bulk CSV roster importer executing complete relational validation and duplicate checks with zero database writes on preview, followed by an atomic commit.",
+      "Created a high-precision ReportLab PDF engine (two-pass NumberedCanvas 'Page X of Y', repeated headers) and OpenPyXL Excel exporter with spreadsheet formula injection defense.",
+      "Maintained a 100% pass rate across 247 automated tests (178 Django backend tests + 69 Vitest frontend tests) with immutable audit logging and memory-stored JWT + HttpOnly cookie auth."
+    ],
+    challenges: [
+      {
+        title: "Preventing Single-Officer Financial Manipulation",
+        problem: "In small savings groups, allowing one treasurer to both record cash/M-Pesa receipts and mark them as verified creates a major fraud and audit vulnerability.",
+        solution: "Implemented API-enforced Maker-Checker state machines requiring a second independent officer to verify inflows against bank/M-Pesa statements and confirm expense disbursements before ledger posting."
+      },
+      {
+        title: "Safe Bulk Member Onboarding & Formula-Safe Exports",
+        problem: "Uploading large community CSV rosters risks partial dirty writes on invalid rows, while exporting user-entered strings to Excel exposes accountants to CSV formula injection.",
+        solution: "Separated roster import into a zero-mutation validation preview and an @transaction.atomic commit phase, and dynamically escaped leading =, +, -, and @ characters in all XLSX/CSV exports."
+      }
+    ],
+    metrics: [
+      { label: "Automated Tests", value: "247", suffix: " Passed" },
+      { label: "Test Pass Rate", value: "100", suffix: "%" },
+      { label: "Financial Integrity", value: "2", suffix: "-Entry Ledger" },
+      { label: "Control Standard", value: "2", suffix: "-Person Rule" }
+    ],
+    stack: [
+      { group: "Backend & Ledger", items: ["Django 5", "DRF 3.15", "Python 3.13", "PostgreSQL", "Django-Q2"] },
+      { group: "Frontend PWA", items: ["React 18/19", "TypeScript", "Vite 5", "Workbox PWA", "Vitest"] },
+      { group: "Reporting & Security", items: ["ReportLab 5.1", "OpenPyXL", "HttpOnly Refresh JWT", "Immutable Audit Log"] },
+      { group: "Deployment", items: ["Oracle Cloud ARM64", "Nginx", "Gunicorn", "PM2", "Brevo SMTP"] }
+    ],
+    links: [
+      { label: "Live Production Site", href: "https://tukopamoja.duckdns.org", kind: "live" },
+      { label: "1-Click Interactive Demo", href: "https://tukopamoja.duckdns.org/login/", kind: "demo" }
+    ],
+    cover: "/images/projects/tuko-pamoja/cover.png",
+    shots: [
+      { src: "/images/projects/tuko-pamoja/shot-01.png", caption: "Pamoja QA Welfare Admin Workspace & Contribution Plans", aspect: "wide" },
+      { src: "/images/projects/tuko-pamoja/shot-02.png", caption: "Maker-Checker Expenses & Disbursements Workflow", aspect: "wide" },
+      { src: "/images/projects/tuko-pamoja/shot-03.png", caption: "Community Financial Reports & Excel Export Engine", aspect: "wide" }
     ]
   },
   {
@@ -187,58 +241,58 @@ export const projects: Project[] = [
     ]
   },
   {
-    slug: "tuko-pamoja",
-    title: "Tuko Pamoja — Multi-Tenant Double-Entry Fund Accounting & Membership Platform",
-    tagline: "Audit-grade multi-tenant community finance platform with ring-fenced funds, maker-checker workflows, and 247 automated tests.",
-    ownership: "Partnered",
-    role: "Co-Architect & Full-Stack Engineer",
+    slug: "tikitipro",
+    title: "TikitiPro — High-Concurrency Transit & Cryptographic Event Ticketing Engine",
+    tagline: "Multi-operator SACCO transit & event ticketing engine eliminating flash-sale double-bookings with Redis/PostgreSQL locking, M-Pesa escrow, and <50ms offline Ed25519 QR verification.",
+    ownership: "Solo",
+    role: "Lead Full-Stack Engineer & System Architect",
     period: "2026 – Present",
-    status: "Live in Production (247 Tests Passing)",
-    featured: true,
-    accent: "sky",
-    categories: ["Web", "Payments"],
-    summary: "An enterprise-grade, multi-tenant community financial management and double-entry fund accounting Progressive Web App (PWA) engineered for chamas, welfare associations, and cooperative groups.",
-    problem: "Savings groups and welfare associations often commingle funds in informal spreadsheets with zero separation of duties, lost audit trails, and insecure handling of sensitive member claim records.",
+    status: "Live in Production",
+    featured: false,
+    accent: "violet",
+    categories: ["Web", "Mobile", "Payments"],
+    summary: "A full-stack, multi-operator transit SACCO and reserved-seat event ticketing platform built for high-concurrency African mobility and live venues—100% solo-architected across Django 5.1 (Daphne ASGI), Next.js 15, Redis 7, PostgreSQL 16, and Flutter 3.",
+    problem: "Flash sales on shuttles and live events frequently suffer from race-condition double-bookings when multiple passengers purchase the last seats simultaneously, while rural transit corridors lack reliable 4G connectivity for boarding ticket verification.",
     highlights: [
-      "Built an audit-compliant double-entry ledger ring-fencing designated funds (Welfare, Emergency, Sinking) with automatic member obligation allocation and available credit tracking.",
-      "Enforced Maker-Checker separation of duties at the API layer so officers recording receipts or drafting expense payouts cannot independently verify or finalize their own entries.",
-      "Engineered a two-phase bulk CSV roster importer executing complete relational validation and duplicate checks with zero database writes on preview, followed by an atomic commit.",
-      "Created a high-precision ReportLab PDF engine (two-pass NumberedCanvas 'Page X of Y', repeated headers) and OpenPyXL Excel exporter with spreadsheet formula injection defense.",
-      "Maintained a 100% pass rate across 247 automated tests (178 Django backend tests + 69 Vitest frontend tests) with immutable audit logging and memory-stored JWT + HttpOnly cookie auth."
+      "Prevented flash-sale double-bookings by combining Redis SET NX EX 180 atomic seat holds with PostgreSQL SELECT FOR UPDATE row locks and partial unique constraints (0 double-bookings across 50 concurrent competing threads).",
+      "Built an interactive 50-Buyer Concurrency Arena and real-time SVG cabin maps (14-seater RHD matatus, 33-seater coaches, 24-seat VIP grids) powered by Django Channels WebSockets.",
+      "Engineered <50ms pure-Dart offline ticket verification in Flutter using asymmetric Ed25519 signatures (cached 32-byte public key) and a local append-only scan ledger blocking screenshot replay attacks.",
+      "Solved M-Pesa Daraja 3.0 late-callback races via LATE_ESCROW_CREDIT quarantine so expired holds bought by another passenger are never overwritten and resolve cleanly via Next-Shuttle Vouchers or B2C reversals.",
+      "Delivered a multi-SACCO marketplace with a 5-tab Platform Superadmin Console, Operator Dispatch Console, Brevo SMTP 6-digit OTP recovery, and passwordless passenger ticket lookup."
     ],
     challenges: [
       {
-        title: "Preventing Single-Officer Financial Manipulation",
-        problem: "In small savings groups, allowing one treasurer to both record cash/M-Pesa receipts and mark them as verified creates a major fraud and audit vulnerability.",
-        solution: "Implemented API-enforced Maker-Checker state machines requiring a second independent officer to verify inflows against bank/M-Pesa statements and confirm expense disbursements before ledger posting."
+        title: "Zero Double-Bookings Under Flash-Sale Concurrency",
+        problem: "When 50+ buyers request the last 2 seats on a Nairobi-Nakuru shuttle at the exact same millisecond, naive check-then-insert queries allow multiple buyers to pay for the same seat.",
+        solution: "Layered a 180-second Redis SET NX distributed lock ahead of PostgreSQL SELECT FOR UPDATE transactional row locking and a partial unique index (uniq_active_or_confirmed_seat_per_trip), returning HTTP 409 Conflict to losing threads."
       },
       {
-        title: "Safe Bulk Member Onboarding & Formula-Safe Exports",
-        problem: "Uploading large community CSV rosters risks partial dirty writes on invalid rows, while exporting user-entered strings to Excel exposes accountants to CSV formula injection.",
-        solution: "Separated roster import into a zero-mutation validation preview and an @transaction.atomic commit phase, and dynamically escaped leading =, +, -, and @ characters in all XLSX/CSV exports."
+        title: "Offline Conductor Verification Without Forgery Risk",
+        problem: "Highway transit conductors lose 4G coverage mid-route, yet storing symmetric HMAC secrets on a mobile app allows ticket forgery if a device is stolen.",
+        solution: "Signed ticket payloads on the backend with a private Ed25519 key (v1|ticket|trip|seat|phone4|unix|key_id.sig) and embedded only the 32-byte public key in the Flutter app for <50ms offline verification and idempotent outbox sync."
       }
     ],
     metrics: [
-      { label: "Automated Tests", value: "247", suffix: " Passed" },
-      { label: "Test Pass Rate", value: "100", suffix: "%" },
-      { label: "Financial Integrity", value: "2", suffix: "-Entry Ledger" },
-      { label: "Control Standard", value: "2", suffix: "-Person Rule" }
+      { label: "Double-Bookings (50 Threads)", value: "0", suffix: " Races" },
+      { label: "Offline QR Verification", value: "50", prefix: "<", suffix: " ms" },
+      { label: "Seat Hold Window", value: "180", suffix: " sec" },
+      { label: "Platform Architecture", value: "3", suffix: "-Stack" }
     ],
     stack: [
-      { group: "Backend & Ledger", items: ["Django 5", "DRF 3.15", "Python 3.13", "PostgreSQL", "Django-Q2"] },
-      { group: "Frontend PWA", items: ["React 18/19", "TypeScript", "Vite 5", "Workbox PWA", "Vitest"] },
-      { group: "Reporting & Security", items: ["ReportLab 5.1", "OpenPyXL", "HttpOnly Refresh JWT", "Immutable Audit Log"] },
-      { group: "Deployment", items: ["Oracle Cloud ARM64", "Nginx", "Gunicorn", "PM2", "Brevo SMTP"] }
+      { group: "Backend & Real-Time", items: ["Django 5.1", "DRF", "Daphne ASGI", "Django Channels", "Ed25519 Cryptography"] },
+      { group: "Data & Locking", items: ["PostgreSQL 16", "Redis 7 (SET NX)", "SELECT FOR UPDATE"] },
+      { group: "Frontend Web", items: ["Next.js 15 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4"] },
+      { group: "Mobile & Infra", items: ["Flutter 3", "Brevo SMTP", "Nginx Reverse Proxy", "Oracle Cloud ARM64"] }
     ],
     links: [
-      { label: "Live Production Site", href: "https://tukopamoja.duckdns.org", kind: "live" },
-      { label: "1-Click Interactive Demo", href: "https://tukopamoja.duckdns.org/login/", kind: "demo" }
+      { label: "Live Production Site", href: "https://tikitipro.duckdns.org", kind: "live" },
+      { label: "API Docs (Swagger)", href: "https://tikitipro.duckdns.org/api/docs/", kind: "demo" }
     ],
-    cover: "/images/projects/tuko-pamoja/cover.png",
+    cover: "/images/projects/tikitipro/cover.png",
     shots: [
-      { src: "/images/projects/tuko-pamoja/shot-01.png", caption: "Pamoja QA Welfare Admin Workspace & Contribution Plans", aspect: "wide" },
-      { src: "/images/projects/tuko-pamoja/shot-02.png", caption: "Maker-Checker Expenses & Disbursements Workflow", aspect: "wide" },
-      { src: "/images/projects/tuko-pamoja/shot-03.png", caption: "Community Financial Reports & Excel Export Engine", aspect: "wide" }
+      { src: "/images/projects/tikitipro/shot-01.png", caption: "Interactive SVG Cabin Map & M-Pesa Checkout Stub", aspect: "wide" },
+      { src: "/images/projects/tikitipro/shot-02.png", caption: "50-Buyer Concurrency Arena (0 Double-Bookings, 48 Conflicts Blocked)", aspect: "wide" },
+      { src: "/images/projects/tikitipro/shot-03.png", caption: "M-Pesa Late Callback Escrow & USSD *384*77# Simulator", aspect: "wide" }
     ]
   },
   {
