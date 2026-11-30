@@ -346,10 +346,17 @@ function DocumentationModalContent({
                   </a>
                   <span className="text-[#d1d5db] dark:text-[#4b5563]">|</span>
                   <a
-                    href="mailto:softdevbriankuria@gmail.com"
+                    href="mailto:briankuriamaina@gmail.com"
                     className="hover:text-[#2783DE] inline-flex items-center gap-1"
                   >
-                    <Mail className="w-3 h-3 text-[#2783DE]" /> softdevbriankuria@gmail.com
+                    <Mail className="w-3 h-3 text-[#2783DE]" /> briankuriamaina@gmail.com
+                  </a>
+                  <span>/</span>
+                  <a
+                    href="mailto:softdevbriankuria@gmail.com"
+                    className="hover:text-[#2783DE]"
+                  >
+                    softdevbriankuria@gmail.com
                   </a>
                   <span className="text-[#d1d5db] dark:text-[#4b5563]">|</span>
                   <span className="inline-flex items-center gap-1">
@@ -358,7 +365,7 @@ function DocumentationModalContent({
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs sm:text-sm font-medium">
                   <a
-                    href="https://bmk-portfolio-pied.vercel.app/"
+                    href="https://briankuria.co.ke"
                     target="_blank"
                     rel="noreferrer"
                     className="text-[#2783DE] dark:text-[#5E9FE8] hover:underline"
