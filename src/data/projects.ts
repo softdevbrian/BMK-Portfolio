@@ -230,8 +230,8 @@ export const projects: Project[] = [
       { group: "Deployment", items: ["Oracle Cloud ARM64", "Nginx SNI", "Gunicorn (gthread)", "PM2 & Certbot"] }
     ],
     links: [
-      { label: "Live Production Site", href: "https://sakamboka.duckdns.org", kind: "live" },
-      { label: "1-Click Demo Squad", href: "https://sakamboka.duckdns.org/login", kind: "demo" }
+      { label: "Live Production Site", href: "https://sakamboka.briankuria.co.ke", kind: "live" },
+      { label: "1-Click Demo Squad", href: "https://sakamboka.briankuria.co.ke/login", kind: "demo" }
     ],
     cover: "/images/projects/sakamboka/cover.png",
     shots: [
