@@ -19,7 +19,7 @@ export const skills: Skill[] = [
   },
   {
     group: "Frontend Architecture",
-    items: ["Next.js 14–16 (App Router)", "React 18 / 19", "Tailwind CSS v4", "Vite PWA & Workbox", "Motion / Framer Motion", "Radix UI"],
+    items: ["Next.js 14–16 (App Router)", "React 18 / 19", "Tailwind CSS v4", "@dnd-kit Kanban", "Vite PWA & Workbox", "Motion / Framer Motion", "Radix UI"],
   },
   {
     group: "Databases & Caching",

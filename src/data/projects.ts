@@ -186,6 +186,61 @@ export const projects: Project[] = [
     ]
   },
   {
+    slug: "sakamboka",
+    title: "SakaMboka — Collaborative Job Search OS",
+    tagline: "Collaborative Job Search OS replacing messy shared Excel sheets with decoupled opportunity/application pipelines, smart URL deduplication, @dnd-kit Kanban boards, dry-run .xlsx ingestion, and automated 7-day follow-up digests.",
+    ownership: "Solo",
+    role: "Lead Full-Stack Engineer & System Architect",
+    period: "2026 – Present",
+    status: "Live in Production (Demo Squad Sandbox)",
+    featured: true,
+    accent: "amber",
+    categories: ["Web"],
+    summary: "A calm, privacy-respecting collaborative job-search OS engineered across Django 5.2, PostgreSQL 16, Next.js 15 App Router, and @dnd-kit—built to retire fragile shared Excel trackers (Job_Search_2026.xlsx) for job-hunting squads.",
+    problem: "Shared job-hunting spreadsheets entangle shared company leads with conflicting personal statuses, cause accidental duplicate applications, break sorting with free-typed dates ('Applied 29th Nov 2026', Excel serials), and expose private salary targets or solo referrals.",
+    highlights: [
+      "Eliminated spreadsheet row overwrites by decoupling shared JobOpportunity records from personal UserApplication tracks (UNIQUE(opportunity, user)) across 7 pipeline stages with strict queryset isolation for visibility='private' leads and owner-only private_notes.",
+      "Engineered 5-second URL/email capture with smart deduplication—stripping tracking noise (utm_*, fbclid) while preserving job-ID query params (currentJobId, gh_jid)—plus Squad Inbox triage and drag-and-drop @dnd-kit Kanban boards.",
+      "Built a resilient 3-step openpyxl legacy Excel importer handling multi-member columns, Excel serial dates, DD/MM/YYYY, ordinal strings, and mixed URL/email cells with zero-write dry-run preview and idempotent duplicate merging.",
+      "Automated active follow-ups (+7d default on apply, +3d/+7d/+14d snoozing, 1-click mailto/Gmail drafts, and daily Brevo SMTP digests via send_followup_digests with a 20-hour anti-spam cooldown).",
+      "Implemented a toggleable 1-click Live Demo Squad sandbox controlled by Django's DEMO_MODE_ENABLED flag with date-shifting fixture restoration (load_demo_snapshot --shift-dates) and abuse guards blocking password resets and quota drain."
+    ],
+    challenges: [
+      {
+        title: "Decoupling Shared Squad Leads from Private Individual Tracks",
+        problem: "Wide multi-member Excel sheets let teammates overwrite each other's dates or accidentally expose private referrals and salary targets.",
+        solution: "Split schema ownership between workspace-scoped JobOpportunity (with visibility: shared | private) and per-user UserApplication + immutable ApplicationActivity logs, filtering private fields out of teammate JSON responses at the queryset boundary."
+      },
+      {
+        title: "Ingesting Messy Legacy Spreadsheets Without Corrupting Pipelines",
+        problem: "Real job-search workbooks mix DD/MM/YYYY, ordinal strings ('Applied 29th Nov 2026'), Excel numeric serial dates, multi-person status columns, and raw URLs with tracking parameters.",
+        solution: "Built a 3-step dry-run importer combining openpyxl, python-dateutil, and canonical URL normalization to preview warnings and merge duplicates idempotently before committing ImportBatch audit logs."
+      }
+    ],
+    metrics: [
+      { label: "Pipeline Stages", value: "7", suffix: " States" },
+      { label: "Digest Cooldown", value: "20", suffix: " Hours" },
+      { label: "Follow-Up Default", value: "7", prefix: "+", suffix: " Days" },
+      { label: "Django Domain Apps", value: "6", suffix: " Modules" }
+    ],
+    stack: [
+      { group: "Backend & Data", items: ["Django 5.2", "DRF", "SimpleJWT", "PostgreSQL 16", "openpyxl", "python-dateutil"] },
+      { group: "Frontend Workspace", items: ["Next.js 15 (App Router)", "React 19", "TypeScript", "Tailwind CSS v4", "@dnd-kit"] },
+      { group: "Automation & Email", items: ["Brevo SMTP Relay", "Cron Follow-Up Digests", "Dry-Run .xlsx Importer"] },
+      { group: "Deployment", items: ["Oracle Cloud ARM64", "Nginx SNI", "Gunicorn (gthread)", "PM2 & Certbot"] }
+    ],
+    links: [
+      { label: "Live Production Site", href: "https://sakamboka.duckdns.org", kind: "live" },
+      { label: "1-Click Demo Squad", href: "https://sakamboka.duckdns.org/login", kind: "demo" }
+    ],
+    cover: "/images/projects/sakamboka/cover.png",
+    shots: [
+      { src: "/images/projects/sakamboka/shot-01.png", caption: "Personal @dnd-kit Kanban Board — Active Pipeline & Private Referral Isolation", aspect: "wide" },
+      { src: "/images/projects/sakamboka/shot-02.png", caption: "Synced Squad Table — Cross-Member Status Pills & Scoped Filters", aspect: "wide" },
+      { src: "/images/projects/sakamboka/shot-03.png", caption: "Co-op Pulse Analytics — Weekly Squad Goals, Funnel & Response Rates", aspect: "wide" }
+    ]
+  },
+  {
     slug: "dukasync",
     title: "DukaSync — Offline-First Multi-Tenant Retail POS, Van-Sales & KRA eTIMS Platform",
     tagline: "Offline-first retail POS and van-sales platform with RFC 9562 UUIDv7 sync queues, deadlock-free stock locking, and simulated KRA eTIMS 4-tier VAT compliance.",
@@ -193,7 +248,7 @@ export const projects: Project[] = [
     role: "Lead Full-Stack Engineer & System Architect",
     period: "2026 – Present",
     status: "Live in Production",
-    featured: true,
+    featured: false,
     accent: "amber",
     categories: ["Web", "Mobile", "Payments"],
     summary: "A full-stack, multi-tenant offline-first Point of Sale (POS), inventory ledger, and fiscal compliance platform built for Kenyan hardware depots, wholesale distributors, and rural delivery vans across Django 5, Next.js 15, and Flutter 3.",

@@ -66,9 +66,9 @@ export function Hero() {
               <p className="text-base sm:text-lg text-[var(--text-2)] max-w-xl leading-relaxed">
                 Co-architect of CBC AI (live in Kenyan schools with 1,000+ Play Store downloads), Tuko Pamoja
                 (multi-tenant double-entry fund accounting), and Uongozi-254 (47-county civic transparency).
-                Solo-engineered 7 additional production systems spanning 24/7 field-service dispatch &amp; escrow,
-                high-concurrency ticketing, offline-first POS, PropTech ledgers, native Android M-Pesa tracking,
-                agricultural ERP, and P2P gaming.
+                Solo-engineered 8 additional production systems spanning 24/7 field-service dispatch &amp; escrow,
+                collaborative job-search SaaS, offline-first POS, high-concurrency ticketing, PropTech ledgers,
+                native Android M-Pesa tracking, agricultural ERP, and P2P gaming.
               </p>
             </Reveal>
           </div>
