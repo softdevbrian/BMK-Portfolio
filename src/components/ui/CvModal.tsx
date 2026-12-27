@@ -819,8 +819,8 @@ function DocumentationModalContent({
                 </h2>
                 <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-[#5c5a56] dark:text-[#d1d5db] marker:text-[#2783DE]">
                   <li>
-                    <strong className="text-[#1a1a1a] dark:text-[#ffffff]">Mobile Lead for CBC AI</strong> while completing
-                    an undergraduate degree, owning the mobile delivery of a production AI platform live in Kenyan schools.
+                    <strong className="text-[#1a1a1a] dark:text-[#ffffff]">Mobile Lead for CBC AI</strong> while earning
+                    an undergraduate degree (graduated 2026, awaiting certificate), owning the mobile delivery of a production AI platform live in Kenyan schools.
                   </li>
                   <li>
                     <strong className="text-[#1a1a1a] dark:text-[#ffffff]">Shipped two apps to the Google Play Store</strong>,
@@ -855,7 +855,7 @@ function DocumentationModalContent({
                 <p className="text-xs sm:text-sm text-[#5c5a56] dark:text-[#d1d5db] m-0">
                   <strong className="text-[#1a1a1a] dark:text-[#ffffff]">BSc Software Development</strong>{" "}
                   <span className="text-[#7D7A75] dark:text-[#9ca3af]">— KCA University, Nairobi, Kenya</span> ·{" "}
-                  <em className="text-[#7D7A75] dark:text-[#9ca3af]">Expected Nov 2026</em>
+                  <em className="text-[#7D7A75] dark:text-[#9ca3af]">Graduated 2026 · Awaiting Certificate</em>
                 </p>
               </section>
 

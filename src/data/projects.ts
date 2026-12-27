@@ -186,6 +186,63 @@ export const projects: Project[] = [
     ]
   },
   {
+    slug: "kagua-afya",
+    title: "Kagua-Afya — Kenya County Disease Surveillance & Health Analytics Dashboard",
+    tagline: "Public 47-county epidemiological command center pairing verified KNBS/KDHS 2022/KMHFL baselines with pure-NumPy CDC EARS-C1 outbreak detection, 4-week damped Holt forecasting, DHIS2 exports, and SHA-256-cached grounded AI briefs.",
+    ownership: "Solo",
+    role: "Lead Full-Stack, Data & AI Engineer",
+    period: "2026 – Present",
+    status: "Live in Production (HTTPS · Zero Login Wall)",
+    featured: true,
+    accent: "amber",
+    categories: ["AI", "Web"],
+    summary: "A lightweight, public, zero-login-wall Kenyan epidemiological surveillance and analytics platform built as verifiable software engineering and AI output for the CEMA (University of Nairobi) Software Engineering & AI Internship—spanning Django 5.1, NumPy, PostgreSQL 16, Next.js 15, d3-geo, and grounded Gemini AI.",
+    problem: "Public-health dashboards often either disguise fabricated demo figures as real national statistics or lock analytical tools behind logins and black-box AI summaries that hallucinate unsupported numbers.",
+    highlights: [
+      "Enforced strict dual-track data provenance across all 47 Kenyan counties: permanently separated 282 verified Track 1 baselines (KNBS 2019, live KDHS 2022 DHS API, KMHFL 2017 8,932-facility rollup, geoBoundaries ADM1) from 11,656 deterministically simulated Track 2 weekly surveillance rows (PCG64 seed=2026047), explicitly flagging 4 DHS-suppressed counties as NATIONAL_MEDIAN_IMPUTED.",
+      "Implemented pure-NumPy regularized CDC EARS-C1 outbreak detection (8-week baseline, 2-week guard band, dispersion floors 0.5/1.0) and 4-week Gardner-McKenzie Damped Holt forecasting (95% PI clamped at zero, ISO 53-week rollover), mirrored in client-side ears-client.ts for stateless What-If spike simulation.",
+      "Engineered cost-bounded, grounded AI Situation Briefs using google-genai (gemini-3.5-flash-lite, temp=0.15, strict 5-section JSON schema) constrained to DB-only snapshots, cached by SHA-256 payload hash with cache-miss-only throttling (15/hour), deterministic rule-engine fallback, and 1-click Markdown export.",
+      "Built an Editorial Atlas Next.js 15 UI with a 5-preset 60-Second Guided Scenario Bar, an offline-capable d3-geo 47-county SVG choropleth (RFC 7946 rewinding fix, Nairobi/Mombasa insets, Okabe-Ito ramps + CVD hatch, 52-week scrubber), Recharts epi-curves, and a split-pane /interoperability console (9-column DHIS2 exports + <=1 MB in-memory CSV validator).",
+      "Verified with 21 automated tests (18 Django + 3 Node statistical parity), 0-warning OpenAPI 3.0 (--fail-on-warn, Swagger + pinned redoc@2.5.4), and deployed on Oracle Cloud ARM64 (Tenant 14, ~272 MB RAM) with daily atomic pg_dump + gzip -t DR backups (RPO 24h / RTO <10m)."
+    ],
+    challenges: [
+      {
+        title: "RFC 7946 Polygon Winding & DHS-Suppressed Data Honesty",
+        problem: "geoBoundaries ADM1 polygons use RFC 7946 counter-clockwise winding that causes d3-geo spherical projections to invert the entire map, while 4 Kenyan counties lack published KDHS 2022 child fever care-seeking estimates and KMHFL spells Elgeyo-Marakwet inconsistently.",
+        solution: "Rewound rings purely client-side via rewindFeatureCollectionForD3() while keeping RFC 7946 GeoJSON intact on disk, normalized KMHFL county aliases for 47/47 (8,932-facility) rollup parity, and surfaced explicit NATIONAL_MEDIAN_IMPUTED badges and methodology notes across UI, API, and AI brief caveats."
+      },
+      {
+        title: "Grounded AI Cost Control & ISO 53-Week Forecast Rollover",
+        problem: "Unbounded LLM calls burn quota on repeated reviewer clicks and risk hallucinating statistics, while naive week-number math breaks across 53-week ISO years (2026W52 → 2026W53 → 2027W01).",
+        solution: "Checked PostgreSQL SituationBriefCache keyed on (county, disease, epi_week, payload_sha256) before applying ScopedRateThrottle (15/hour) with automatic deterministic fallback, and handled horizon rollover via datetime.date.fromisocalendar."
+      }
+    ],
+    metrics: [
+      { label: "Kenyan Counties", value: "47", suffix: "/47" },
+      { label: "Verified Baselines", value: "282", suffix: " Rows" },
+      { label: "Surveillance Series", value: "11656", suffix: " Rows" },
+      { label: "Automated Tests", value: "21", suffix: " Passed" }
+    ],
+    stack: [
+      { group: "Backend & Stats", items: ["Django 5.1", "DRF 3.17", "NumPy 2.5 (EARS-C1 & Holt)", "drf-spectacular (OpenAPI 3.0)"] },
+      { group: "Grounded AI & Interop", items: ["Gemini 3.5 Flash-Lite", "SHA-256 Cache + Fallback", "DHIS2 9-Col Exports", "In-Memory CSV Validator"] },
+      { group: "Frontend & Cartography", items: ["Next.js 15.5", "React 19", "TypeScript", "Tailwind CSS v4", "d3-geo & Recharts"] },
+      { group: "Data & Cloud Ops", items: ["PostgreSQL 16", "Gunicorn & PM2", "Nginx SNI + TLS", "Atomic pg_dump DR"] }
+    ],
+    links: [
+      { label: "Live Command Center", href: "https://kagua-afya.briankuria.co.ke", kind: "live" },
+      { label: "DHIS2 & CSV Validator", href: "https://kagua-afya.briankuria.co.ke/interoperability", kind: "demo" },
+      { label: "API Docs (Swagger)", href: "https://kagua-afya.briankuria.co.ke/api/docs/", kind: "live" },
+      { label: "GitHub Repository", href: "https://github.com/softdevbrian/Kagua-Afya", kind: "repo" }
+    ],
+    cover: "/images/projects/kagua-afya/cover.png",
+    shots: [
+      { src: "/images/projects/kagua-afya/shot-01.png", caption: "Kisumu County Dossier — 52-Week Epi-Curve, 4-Week Holt Forecast & What-If Simulator", aspect: "wide" },
+      { src: "/images/projects/kagua-afya/shot-02.png", caption: "Grounded AI Situation Brief — GEMINI_GROUNDED, SHA-256 Cache & Markdown Export", aspect: "wide" },
+      { src: "/images/projects/kagua-afya/shot-03.png", caption: "Interoperability Console — 9-Column DHIS2 Exports & Stateless CSV Validator", aspect: "wide" }
+    ]
+  },
+  {
     slug: "sakamboka",
     title: "SakaMboka — Collaborative Job Search OS",
     tagline: "Collaborative Job Search OS replacing messy shared Excel sheets with decoupled opportunity/application pipelines, smart URL deduplication, @dnd-kit Kanban boards, dry-run .xlsx ingestion, and automated 7-day follow-up digests.",
@@ -193,7 +250,7 @@ export const projects: Project[] = [
     role: "Lead Full-Stack Engineer & System Architect",
     period: "2026 – Present",
     status: "Live in Production (Demo Squad Sandbox)",
-    featured: true,
+    featured: false,
     accent: "amber",
     categories: ["Web"],
     summary: "A calm, privacy-respecting collaborative job-search OS engineered across Django 5.2, PostgreSQL 16, Next.js 15 App Router, and @dnd-kit—built to retire fragile shared Excel trackers (Job_Search_2026.xlsx) for job-hunting squads.",

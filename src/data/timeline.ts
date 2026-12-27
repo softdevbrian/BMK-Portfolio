@@ -39,13 +39,14 @@ export const timeline: TimelineItem[] = [
     points: [
       "Engineered RapidFundi — a 3-surface managed plumbing dispatch & 50% labor escrow platform with a 15-state atomic job machine, single-use Redis GETDEL WebSocket tickets, 4-layer Email Gate, and KYC Vault.",
       "Co-architected Tuko Pamoja (partnered) — a multi-tenant double-entry fund accounting PWA with maker-checker workflows, ReportLab PDFs, and 247 automated tests (100% pass rate).",
+      "Engineered Kagua-Afya — a 47-county Kenyan disease surveillance & analytics platform pairing KNBS/KDHS 2022/KMHFL baselines with pure-NumPy CDC EARS-C1 detection, 4-week damped Holt forecasting, DHIS2 exports, and SHA-256-cached grounded Gemini AI briefs.",
       "Built SakaMboka — a collaborative Job Search OS decoupling shared leads from private Kanban pipelines (@dnd-kit), smart URL deduplication, dry-run .xlsx ingestion, and automated Brevo SMTP follow-up digests.",
       "Built DukaSync (offline-first multi-tenant retail POS & KRA eTIMS with RFC 9562 UUIDv7 sync) and TikitiPro (Redis SET NX + SELECT FOR UPDATE concurrency & <50ms Ed25519 QR verification).",
       "Shipped KejaFlow (PropTech 4-bucket M-Pesa waterfall & KRA 7.5% MRI engine), Kichele (native Kotlin real-time M-Pesa SMS overlay tracker), TFMS (Next.js 16 + Django 5.1 agricultural ERP with Daraja B2C payroll), Tuko Kadi (55k+ lines Dart P2P multiplayer game), and Uongozi-254 (partnered 47-county civic transparency platform).",
     ],
   },
   {
-    period: "Expected Nov 2026",
+    period: "Graduated 2026 · Awaiting Certificate",
     title: "BSc Software Development",
     org: "KCA University · Nairobi, Kenya",
     points: [
