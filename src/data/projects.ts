@@ -235,11 +235,11 @@ export const projects: Project[] = [
       { label: "API Docs (Swagger)", href: "https://kagua-afya.briankuria.co.ke/api/docs/", kind: "live" },
       { label: "GitHub Repository", href: "https://github.com/softdevbrian/Kagua-Afya", kind: "repo" }
     ],
-    cover: "/images/projects/kagua-afya/cover.png",
+    cover: "/images/projects/kagua-afya/cover-2x.png",
     shots: [
-      { src: "/images/projects/kagua-afya/shot-01.png", caption: "Kisumu County Dossier — 52-Week Epi-Curve, 4-Week Holt Forecast & What-If Simulator", aspect: "wide" },
-      { src: "/images/projects/kagua-afya/shot-02.png", caption: "Grounded AI Situation Brief — GEMINI_GROUNDED, SHA-256 Cache & Markdown Export", aspect: "wide" },
-      { src: "/images/projects/kagua-afya/shot-03.png", caption: "Interoperability Console — 9-Column DHIS2 Exports & Stateless CSV Validator", aspect: "wide" }
+      { src: "/images/projects/kagua-afya/shot-01-2x.png", caption: "Kisumu County Dossier — 52-Week Epi-Curve, 4-Week Holt Forecast & What-If Simulator", aspect: "wide" },
+      { src: "/images/projects/kagua-afya/shot-02-2x.png", caption: "Grounded AI Situation Brief — GEMINI_GROUNDED, SHA-256 Cache & Markdown Export", aspect: "wide" },
+      { src: "/images/projects/kagua-afya/shot-03-2x.png", caption: "Interoperability Console — 9-Column DHIS2 Exports & Stateless CSV Validator", aspect: "wide" }
     ]
   },
   {
