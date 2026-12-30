@@ -343,13 +343,14 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "Live Production Site", href: "https://dukasync.briankuria.co.ke/", kind: "live" },
-      { label: "API Docs (Swagger)", href: "https://dukasync.briankuria.co.ke/api/docs/", kind: "demo" }
+      { label: "API Docs (Swagger)", href: "https://dukasync.briankuria.co.ke/api/docs/", kind: "demo" },
+      { label: "GitHub Repository", href: "https://github.com/softdevbrian/DUKASYNC", kind: "repo" }
     ],
-    cover: "/images/projects/dukasync/cover.png",
+    cover: "/images/projects/dukasync/cover-2x.png",
     shots: [
-      { src: "/images/projects/dukasync/shot-01.png", caption: "Offline-First POS Register & Provisional eTIMS Receipt", aspect: "wide" },
-      { src: "/images/projects/dukasync/shot-02.png", caption: "Inventory Balances, Split-Pane GRN Builder & Stock Ledger", aspect: "wide" },
-      { src: "/images/projects/dukasync/shot-03.png", caption: "Multi-Device Offline Stock Conflict Resolution Workbench", aspect: "wide" }
+      { src: "/images/projects/dukasync/shot-01-2x.png", caption: "Offline-First POS Register & Provisional eTIMS Receipt", aspect: "wide" },
+      { src: "/images/projects/dukasync/shot-02-2x.png", caption: "Inventory Balances, Split-Pane GRN Builder & Stock Ledger", aspect: "wide" },
+      { src: "/images/projects/dukasync/shot-03-2x.png", caption: "Multi-Device Offline Stock Conflict Resolution Workbench", aspect: "wide" }
     ]
   },
   {
