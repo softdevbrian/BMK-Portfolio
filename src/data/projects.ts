@@ -342,8 +342,8 @@ export const projects: Project[] = [
       { group: "Fiscal & Ops", items: ["KRA eTIMS Sim", "M-Pesa Daraja 3.0 Sim", "Brevo SMTP", "Oracle Cloud ARM64"] }
     ],
     links: [
-      { label: "Live Production Site", href: "https://dukasync.duckdns.org", kind: "live" },
-      { label: "API Docs (Swagger)", href: "https://dukasync.duckdns.org/api/docs/", kind: "demo" }
+      { label: "Live Production Site", href: "https://dukasync.briankuria.co.ke/", kind: "live" },
+      { label: "API Docs (Swagger)", href: "https://dukasync.briankuria.co.ke/api/docs/", kind: "demo" }
     ],
     cover: "/images/projects/dukasync/cover.png",
     shots: [

@@ -79,7 +79,7 @@ When drafting a CV from this context against a specific Job Description (JD), fo
 | **Tuko Pamoja (Live + 1-Click Demo)** | https://tukopamoja.duckdns.org |
 | **Kagua-Afya (Live + Zero-Login Command Center)** | https://kagua-afya.briankuria.co.ke |
 | **SakaMboka (Live + Demo Squad)** | https://sakamboka.briankuria.co.ke |
-| **DukaSync (Live + Offline Blackout Lab)** | https://dukasync.duckdns.org |
+| **DukaSync (Live + Offline Blackout Lab)** | https://dukasync.briankuria.co.ke/ |
 | **TikitiPro (Live + 50-Buyer Arena)** | https://tikitipro.duckdns.org |
 | **KejaFlow (Live + 1-Click Demo)** | https://kejaflow.duckdns.org |
 | **Kichele Showcase & Direct APK** | https://kichele.duckdns.org |
@@ -318,7 +318,7 @@ When drafting a CV from this context against a specific Job Description (JD), fo
 ### #6. DukaSync — Offline-First Multi-Tenant Retail POS, Van-Sales & KRA eTIMS Platform
 * **Ownership:** 100% Solo | **Role:** Lead Full-Stack Engineer & System Architect
 * **Period:** `2026 – Present` | **Status:** Live in Production (Oracle Cloud ARM64 — Tenant 10)
-* **Links:** Live Site & Offline Blackout Lab: https://dukasync.duckdns.org | Swagger API Docs: https://dukasync.duckdns.org/api/docs/
+* **Links:** Live Site & Offline Blackout Lab: https://dukasync.briankuria.co.ke/ | Swagger API Docs: https://dukasync.briankuria.co.ke/api/docs/
 * **One-Liner:** Offline-first multi-tenant retail POS, van-sales, and inventory ledger with RFC 9562 UUIDv7 outbox queues, deadlock-free stock locking, zero-revenue-loss oversell conflict resolution, and simulated KRA eTIMS 4-tier VAT.
 * **Problem Solved:** Cloud-only POS terminals freeze during fiber/4G drops in hardware yards and rural delivery routes, forcing cashiers onto paper books, while naive offline apps double-deduct stock on HTTP retries or cause PostgreSQL row-lock deadlocks.
 * **Key Metrics:** `100%` offline checkout continuity · `4` Kenyan VAT tiers (`16%`, `8%`, `0%`, `Exempt`) · `5` tenant RBAC roles · `80mm` provisional & eTIMS-signed thermal receipts · Full 3-platform stack (Django 5 + Next.js 15 + Flutter 3).
